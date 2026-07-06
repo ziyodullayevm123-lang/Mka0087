@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faqat Sen Uchun ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d6d,#ff85a2);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.box{
+width:90%;
+max-width:420px;
+background:white;
+color:#333;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+animation:fade .5s;
+}
+
+.hide{
+display:none;
+}
+
+h1,h2{
+margin-bottom:20px;
+}
+
+p{
+margin-bottom:20px;
+font-size:18px;
+}
+
+input{
+width:100%;
+padding:12px;
+font-size:18px;
+border-radius:10px;
+border:1px solid #ccc;
+margin-bottom:20px;
+}
+
+button{
+width:100%;
+padding:15px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+margin-top:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff2d55;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+</style>
+</head>
+<body>
+
+<div id="page1" class="box">
+
+<h1>❤️ Salom ❤️</h1>
+
+<p>
+Bu saytni faqat sen uchun tayyorladim.
+Oxirigacha ko'rsang xursand bo'laman.
+</p>
+
+<button onclick="boshla()">
+Boshlash
+</button>
+
+</div>
+
+<div id="page2" class="box hide">
+
+<h2>Ismingni yoz 😊</h2>
+
+<input id="ism" placeholder="Isming">
+
+<button onclick="davom()">
+Davom et
+</button>
+
+</div>
+
+<div id="page3" class="box hide">
+
+<h2 id="salom"></h2>
+
+<h3 id="savol"></h3>
+
+<br>
+
+<button onclick="javob()">
+❤️ Ha
+</button>
+
+<button onclick="javob()">
+😊 Albatta
+</button>
+
+</div>
+
+<div id="page4" class="box hide">
+
+<h2>💌 Senga kichkina xat</h2>
+
+<p>
+
+Seni birinchi ko'rganimdan beri
+seni yaqindan tanishni xohladim.
+
+Shu sababli ushbu kichkina saytni tayyorladim.
+
+</p>
+
+<button onclick="taklif()">
+
+Davom et
+
+</button>
+
+</div>
+
+<div id="page5" class="box hide">
+
+<h1>❤️</h1>
+
+<h2>
+
+Men bilan bir kun sayrga chiqishga rozimisan?
+
+</h2>
+
+<button onclick="ha()">
+
+Ha ❤️
+
+</button>
+
+<button id="yoq">
+
+Yo'q 🙈
+
+</button>
+
+</div>
+
+<script>
+
+const savollar=[
+
+"🌹 Gullarni yoqtirasanmi?",
+
+"🎵 Musiqa tinglashni yaxshi ko'rasanmi?",
+
+"🌅 Quyosh botishini tomosha qilishni yoqtirasanmi?",
+
+"🎁 Kutilmagan sovg'alarni yoqtirasanmi?",
+
+"💬 Samimiy suhbatlarni yoqtirasanmi?",
+
+"❤️ Meni yaxshiroq tanishga imkon berasanmi?"
+
+];
+
+let index=0;
+  function boshla(){
+
+document.getElementById("page1").classList.add("hide");
+document.getElementById("page2").classList.remove("hide");
+
+}
+
+function davom(){
+
+let ism=document.getElementById("ism").value;
+
+if(ism==""){
+
+alert("Ismingni yoz 😊");
+return;
+
+}
+
+document.getElementById("page2").classList.add("hide");
+document.getElementById("page3").classList.remove("hide");
+
+document.getElementById("salom").innerHTML="Salom, "+ism+" ❤️";
+
+document.getElementById("savol").innerHTML=savollar[index];
+
+}
+
+function javob(){
+
+index++;
+
+if(index<savollar.length){
+
+document.getElementById("savol").innerHTML=savollar[index];
+
+}else{
+
+document.getElementById("page3").classList.add("hide");
+document.getElementById("page4").classList.remove("hide");
+
+}
+
+}
+
+function taklif(){
+
+document.getElementById("page4").classList.add("hide");
+document.getElementById("page5").classList.remove("hide");
+
+}
+
+function ha(){
+
+document.body.innerHTML=`
+
+<div style="display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#ff4d6d;
+color:white;
+font-family:Arial;
+text-align:center;
+flex-direction:column;">
+
+<h1 style="font-size:60px;">🥰</h1>
+
+<h2>Rahmat ❤️</h2>
+
+<p>Javobing meni juda xursand qildi.</p>
+
+</div>
+
+`;
+
+}
+
+const yoq=document.getElementById("yoq");
+
+yoq.addEventListener("touchstart",qoch);
+yoq.addEventListener("mouseover",qoch);
+
+function qoch(){
+
+this.style.position="absolute";
+
+this.style.left=Math.random()*(window.innerWidth-120)+"px";
+
+this.style.top=Math.random()*(window.innerHeight-60)+"px";
+
+}
+
+</script>
+
+</body>
+</html>
